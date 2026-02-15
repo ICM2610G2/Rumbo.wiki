@@ -1,0 +1,8 @@
+# Rumbo
+## Proyecto presentado por: AppNotResponding
+### Miembros
+#### Miguel Angel Acuña
+#### Maria Alejandra Garcia Sanchez
+#### Samuel Manrique
+#### Juan David Ortiz Gil
+#### Samuel Pico
