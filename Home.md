@@ -1,6 +1,6 @@
 # Rumbo
 ## Proyecto presentado por: AppNotResponding
-![alt](url)
+![Modelo Canvas](url)
 ### Miembros
 #### [Miguel Angel Acuña](https://github.com/Miguel4950)
 #### [Maria Alejandra Garcia Sanchez](https://github.com/MalejaGS)
