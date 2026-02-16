@@ -1,4 +1,4 @@
-# Bienvenido a la Wiki de Rumbo
+# Rumbo
 ## Proyecto presentado por: AppNotResponding
 ### Miembros
 #### [Miguel Angel Acuña](https://github.com/Miguel4950)
