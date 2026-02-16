@@ -25,13 +25,32 @@
 
 ## Mapa
 
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/149439af-edd1-4f63-a46c-dfa08406e6e5" />
+
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/040670a6-c86b-4c3c-a3ff-b48ed44a211f" />
+
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/d5d3027e-d73c-45de-8d06-941ac40d5b21" />
+
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/6ffd2c50-6078-4c78-a7b5-0eeb8be56a24" />
+
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/76a9b347-58ba-4c14-bd20-8c083d59b6c2" />
+
 ## Chat
 
-## Inicio
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/80c53872-0834-47e8-a627-5829a2dd5e1c" />
+
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/b36f19ab-71a2-483d-b917-4d0d77a66d0e" />
+
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/d1877b5d-fad3-450f-92e1-2b2478130b66" />
+
 
 ## Plan
 
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/bdcc8aa7-960a-4920-b9d2-2d59d5c36741" />
+
 ## Itinerario
+
+<img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/8f093a01-20bf-4749-ae35-8f0f9d667dab" />
 
 
 
