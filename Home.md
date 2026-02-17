@@ -67,7 +67,7 @@
         <td width="80%">
             <h4>Biografía</h4>
             <p>
-                Lorem ipsum dolor sit amet, consectur adapsing elit.
+                Soy estudiante de 5to semestre de Ingeniería de Sistemas. Además de la Ingeniería de Sistemas, me gusta el TaeKwonDo (soy cinturón negro Kukkiwon), y la música (toco Bajo y Guitarra Acústica). Me gusta el aprendizaje continuo, y me interesan las Bases de Datos. 
             </p>
         </td>
     </tr>
