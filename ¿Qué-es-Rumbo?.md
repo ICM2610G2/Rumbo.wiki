@@ -35,6 +35,7 @@ UC-09: Dejar notas ancladas al lugar
 UC-10: Añadir POI al itinerario
 - Actor: Turista
 - Descripción: El turista puede añadir a su itinerario los POIs sugeridos por el sistema mediante la pantalla de Plan
+
 ***
 - Como turista, quiero poder registrarme, para poder tener guardado mis datos y ubicaciones turísticas
 - Como turista, quiero recibir recomendaciones de lugares turísticos, para poder descubrir sitios nuevos rápidamente
