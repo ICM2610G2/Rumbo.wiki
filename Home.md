@@ -17,7 +17,7 @@
             </h4>
         </td>
         <td width="80%">
-            <h4>Bio</h4>
+            <h4>Biografía</h4>
             <p>
                 Lorem ipsum dolor sit amet, consectur adapsing elit.
             </p>
@@ -33,7 +33,7 @@
             </h4>
         </td>
         <td width="80%">
-            <h4>Bio</h4>
+            <h4>Biografía</h4>
             <p>
                 Lorem ipsum dolor sit amet, consectur adapsing elit.
             </p>
@@ -49,7 +49,7 @@
             </h4>
         </td>
         <td width="80%">
-            <h4>Bio</h4>
+            <h4>Biografía</h4>
             <p>
                 Lorem ipsum dolor sit amet, consectur adapsing elit.
             </p>
@@ -65,7 +65,7 @@
             </h4>
         </td>
         <td width="80%">
-            <h4>Bio</h4>
+            <h4>Biografía</h4>
             <p>
                 Lorem ipsum dolor sit amet, consectur adapsing elit.
             </p>
@@ -81,7 +81,7 @@
             </h4>
         </td>
         <td width="80%">
-            <h4>Bio</h4>
+            <h4>Biografía</h4>
             <p>
                 Soy estudiante de Ingeniería de Sistemas con una mentalidad orientada al aprendizaje continuo y la mejora constante. Me motiva explorar nuevas tecnologías y entender cómo se conectan entre sí para crear soluciones sólidas. Mi fortaleza está en el diseño y el frontend: me enfoco en construir interfaces bien estructuradas, usables y visualmente consistentes. Creo que una buena arquitectura y una buena experiencia de usuario deben ir de la mano.
             </p>
