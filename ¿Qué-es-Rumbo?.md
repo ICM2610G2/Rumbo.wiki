@@ -20,33 +20,33 @@ UC-05: Dejar reseña
 - Actor: Turista
 - Descripción: El usuario puede escribir una reseña e incluir imágenes, asignando una calificación, del lugar que visitó.
 
-UC-07: Cambiar Interfaz según Luz Ambiental
+UC-06: Cambiar Interfaz según Luz Ambiental
 - Actor: Turista
 - Descripción: Ajusta la interfaz según iluminación.
 
-UC-08: Chat con personas en la zona/con mismo destino
+UC-07: Chat con personas en la zona/con mismo destino
 - Actor: Turista
 - Descripción: La persona accede a un chat con personas que se encuentran en la zona o que se dirigen hacia el mismo destino
 
-UC-09: Dejar notas ancladas al lugar
+UC-08: Dejar notas ancladas al lugar
 - Actor: Turista
 - Descripción: El turista puede dejar notas ancladas al lugar que está visitando, que pueden ser vistas por personas que se encuentran cerca
 
-UC-10: Añadir POI al itinerario
+UC-09: Añadir POI al itinerario
 - Actor: Turista
 - Descripción: El turista puede añadir a su itinerario los POIs sugeridos por el sistema mediante la pantalla de Plan
 
 ***
 - Como turista, quiero poder registrarme, para poder tener guardado mis datos y ubicaciones turísticas
 - Como turista, quiero recibir recomendaciones de lugares turísticos, para poder descubrir sitios nuevos rápidamente
-- Como turista, quiero poder ver información detallada de un lugar, para poder decidir si está dentro de mis interes turisticos
+- Como turista, quiero poder ver información detallada de un lugar, para poder decidir si está dentro de mis intereses turísticos
+- Como turista, quiero poder añadir puntos turísticos a mi itinerario, para tener un mejor control del tiempo a la hora de visitar lugares
 - Como turista, quiero poder llegar de forma guiada a un lugar turístico, para evitar confusiones y pérdida de tiempo para llegar al lugar
 - Como turista, quiero poder dejar reseñas de los lugares visitados, para que estas sirvan de referencia para futuros turistas
 - Como turista, quiero poder tomar fotos del lugar visitado, para poder recordar desde mi perspectiva el lugar visitado
 - Como turista, quiero que la interfaz de la aplicación de ajuste automáticamente según la luz del sol, para poder leer la pantalla correctamente sin sobrecargar la vista
 - Como turista, quiero poder chatear con otros turistas, para poder hacer preguntas respecto a los lugares turísticos 
 - Como turista, quiero poder dejar notas ancladas a un lugar, para que otros turistas las vean o verlas yo mismo si vuelvo a visitar el lugar
-- Como turista, quiero poder añadir puntos turísticos a mi itinerario, para tener un mejor control del tiempo a la hora de visitar lugares
 
 ***
 # Modelo de Dominio
