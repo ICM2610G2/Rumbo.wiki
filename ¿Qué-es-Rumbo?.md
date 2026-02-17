@@ -48,4 +48,122 @@ UC-10: Añadir POI al itinerario
 - Como turista, quiero poder dejar notas ancladas a un lugar, para que otros turistas las vean o verlas yo mismo si vuelvo a visitar el lugar
 - Como turista, quiero poder añadir puntos turísticos a mi itinerario, para tener un mejor control del tiempo a la hora de visitar lugares
 
+***
 # Modelo de Dominio
+```mermaid
+classDiagram
+
+class Mensaje {
+  -id
+  -contenido
+  -fechaHora
+  -tipoMensaje
+  +Mensaje(emisor, chat, contenido, tipo)
+  +editarContenido(nuevoContenido)
+  +eliminarMensaje(id)
+}
+
+class Chat {
+  -id
+  -tipoChat
+  +Chat(nombre, tipo)
+  +agregarParticipante(usuario)
+  +removerParticipante(usuario)
+  +enviarMensaje(emisor, contenido, tipo)
+  +obtenerMensajes()
+}
+
+class Usuario {
+  -longitud
+  -latitud
+  -nombre
+  -email
+  -numeroTelefonico
+  +explorarRecomendaciones()
+  +consultarPuntoDeInteres()
+  +iniciarNavegacion(ruta)
+  +escribirResena(poi)
+  +capturarMultimedia(poi)
+  +dejarNotaAnclada(poi)
+  +unirseAChat(chat)
+  +agregarPOIAItinerario(poi)
+  +actualizarUbicacion()
+}
+
+class NotaAnclada {
+  -id
+  -contenido
+  -fechaCreacion
+  -radioVisibilidad
+  +NotaAnclada(autor, lugar, contenido, radioVisibilidad)
+  +editarContenido(nuevoContenido)
+}
+
+class Multimedia {
+  -id
+  -tipo
+  -url
+  -fechaCaptura
+  -descripcion
+  +Multimedia(autor, tipo, url, fechaCaptura, descripcion)
+  +actualizarDescripcion(nuevaDescripcion)
+}
+
+class Ruta {
+  -nombre
+  -descripcion
+  -distanciaTotal
+  -tipoRuta
+  +Ruta(nombre, descripcion, distanciaTotal, tipo)
+  +calcularDistanciaTotal()
+  +actualizarDescripcion(nuevaDescripcion)
+}
+
+class Itinerario {
+  -id
+  -fechaCreacion
+  -fechaViaje
+  -estado
+  +Itinerario(propietario, fechaViaje)
+  +agregarLugar(lugar)
+  +removerLugar(lugar)
+  +obtenerLugares()
+  +cambiarEstado(nuevoEstado)
+  +calcularCostoTotal()
+}
+
+class LugarTuristico {
+  -nombre
+  -descripcion
+  -categoria
+  -ubicacion
+  -horarioApertura
+  -horarioCierre
+  -costoEntrada
+  +LugarTuristico(nombre, descripcion, categoria, ubicacion, apertura, cierre, costo)
+  +obtenerResenas()
+  +calcularCalificacionPromedio()
+  +obtenerNotasAncladas()
+}
+
+class Resena {
+  -calificacion
+  -comentario
+  -fecha
+  +Resena(autor, lugar, calificacion, comentario, fecha)
+  +editarComentario(nuevoComentario)
+  +actualizarCalificacion(nuevaCalificacion)
+}
+
+Chat "1" *-- "*" Mensaje
+Usuario "1" -- "*" Mensaje : envia
+Usuario "1" -- "*" NotaAnclada : escribe
+NotaAnclada "1" -- "*" Multimedia : tiene
+Usuario "1" -- "*" Multimedia : captura
+Usuario "1" -- "*" Resena : escribe
+LugarTuristico "1" -- "*" Resena : tiene
+Itinerario "1" <|-- "*" LugarTuristico : incluye
+Usuario "1" --> "*" Itinerario : crea
+Ruta "1" -- "1" Itinerario : genera
+Chat "*" -- "*" Usuario : participantes
+```
