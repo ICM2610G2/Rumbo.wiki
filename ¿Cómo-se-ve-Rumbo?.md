@@ -6,7 +6,7 @@
 
 <img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/9d226000-fb97-4ff4-8eb9-b87d1874157a" />
 
-<Pantalla de inicio de Rumbo, con los campos de Inicio de Sesión y Registrarse/>
+Pantalla de inicio de Rumbo, con los campos de Inicio de Sesión y Registrarse
 Caso de uso relacionado: UC-09: Registrarse / Iniciar Sesión.
 Historia de usuario relacionada: Como turista, quiero poder registrarme, para poder tener guardado mis datos y ubicaciones turísticas.
 
