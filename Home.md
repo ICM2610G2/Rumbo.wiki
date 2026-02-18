@@ -43,7 +43,7 @@
         <td width="20%" align="center">
             <img src="https://github.com/samypipe470.png" alt="PFP Samuel Manrique">
             <h4>
-                <a href="https://github.com/samypipe470">
+                <a href="https://github.com/samypipe470/Resourses/blob/main/yo.jpg?raw=true">
                     Samuel Manrique
                 </a>
             </h4>
