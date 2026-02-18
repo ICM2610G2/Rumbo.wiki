@@ -51,7 +51,7 @@
         <td width="80%">
             <h4>Biografía</h4>
             <p>
-                aaaaaaaaaaaaa
+                Soy estudiante de Ingeniería de Sistemas y Ciencia de Datos, me llama la atención estar en constante aprendizaje y como desde mi área puedo entender mejor los aspectos tecnológicos del mundo que me rodea. Una de mis grandes aficiones es el tenis de mesa, producto de ello tuve la oportunidad de estar un tiempo en la selección de la Universidad Javeriana.
             </p>
         </td>
     </tr>
