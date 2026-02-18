@@ -41,7 +41,7 @@
     </tr>
     <tr>
         <td width="20%" align="center">
-            <img src="https://raw.githubusercontent.com/samypipe470/Resourses/main/yo.jpg">
+            <img src="https://raw.githubusercontent.com/samypipe470/Resourses/main/yo.jpg" width="200" height="200" style="object-fit: cover;">
             <h4>
                 <a href="">
                     Samuel Manrique
