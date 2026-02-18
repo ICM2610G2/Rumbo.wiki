@@ -3,7 +3,7 @@
     <h2>Proyecto presentado por: AppNotResponding</h2>
 </div>
 
-![Modelo Canvas](url)
+![Modelo Canvas](https://raw.githubusercontent.com/samypipe470/Resourses/main/ModeloCanvas.jpg)
 
 ### 👥 Miembros
 <table>
