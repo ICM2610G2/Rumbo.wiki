@@ -14,11 +14,20 @@
 - Historia de usuario relacionada: Como turista, quiero poder registrarme, para poder tener guardado mis datos y ubicaciones turísticas.
 
 
+
 ## Auth
 
 <img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/7d2c99a0-1ec2-4f14-8be1-291b493993b2" />
 
 <img width="458" height="963" alt="image" src="https://github.com/user-attachments/assets/4429ae73-4ce3-405f-a7b5-e3ae9ba12b13" />
+
+
+- Pantalla de inicio de secion y registro, con los campos de información necesarios para poder identificar al usuario
+
+- Caso de uso relacionado: UC-09: Registrarse / Iniciar Sesión.
+
+- Historia de usuario relacionada: Como turista, quiero poder registrarme, para poder tener guardado mis datos y ubicaciones turísticas.
+
 
 
 ## Onboarding
