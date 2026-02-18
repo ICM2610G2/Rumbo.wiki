@@ -1,30 +1,26 @@
 # Casos de Uso e Historias de Usuario
 
-UC-01: Registrarse / Iniciar Sesión
-- Actor: Turista
-- Descripción: El usuario se autentica en la aplicación.
-
-UC-02: Mostrar Recomendaciones Turísticas
+UC-01: Mostrar Recomendaciones Turísticas
 - Actor: Turista
 - Descripción: El sistema muestra lugares según el contexto detectado.
 
-UC-03: Explorar Punto de Interés
+UC-02: Explorar Punto de Interés
 - Actor: Turista
 - Descripción: El usuario obtiene información detallada de un sitio turístico.
 
-UC-04: Capturar Imagen del Lugar
+UC-03: Capturar Imagen del Lugar
 - Actor: Turista
 - Descripción: El usuario toma fotos del sitio.
 
-UC-05: Dejar reseña
+UC-04: Dejar reseña
 - Actor: Turista
 - Descripción: El usuario puede escribir una reseña e incluir imágenes, asignando una calificación, del lugar que visitó.
 
-UC-06: Cambiar Interfaz según Luz Ambiental
+UC-05: Cambiar Interfaz según Luz Ambiental
 - Actor: Turista
 - Descripción: Ajusta la interfaz según iluminación.
 
-UC-07: Chat con personas en la zona/con mismo destino
+UC-06: Chat con personas en la zona/con mismo destino
 - Actor: Turista
 - Descripción: La persona accede a un chat con personas que se encuentran en la zona o que se dirigen hacia el mismo destino
 
@@ -32,9 +28,13 @@ UC-08: Dejar notas ancladas al lugar
 - Actor: Turista
 - Descripción: El turista puede dejar notas ancladas al lugar que está visitando, que pueden ser vistas por personas que se encuentran cerca
 
-UC-09: Añadir POI al itinerario
+UC-07: Añadir POI al itinerario
 - Actor: Turista
 - Descripción: El turista puede añadir a su itinerario los POIs sugeridos por el sistema mediante la pantalla de Plan
+
+UC-08: Registrarse / Iniciar Sesión
+- Actor: Turista
+- Descripción: El usuario se autentica en la aplicación.
 
 ***
 - Como turista, quiero poder registrarme, para poder tener guardado mis datos y ubicaciones turísticas
