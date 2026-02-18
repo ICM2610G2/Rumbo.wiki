@@ -19,7 +19,7 @@
         <td width="80%">
             <h4>Biografía</h4>
             <p>
-                Lorem ipsum dolor sit amet, consectur adapsing elit.
+                Estudiante de 5to semestre de Ingeniería de Sistemas. Especializado en el análisis de hardware de vanguardia y la optimización de recursos computacionales. Enfocado en la eficiencia técnica y el desarrollo de soluciones basadas en el rendimiento sólido del sistema. Aficionado al fútbol y al análisis estratégico.
             </p>
         </td>
     </tr>
