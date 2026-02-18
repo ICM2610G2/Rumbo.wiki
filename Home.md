@@ -35,7 +35,7 @@
         <td width="80%">
             <h4>Biografía</h4>
             <p>
-                Lorem ipsum dolor sit amet, consectur adapsing elit.
+                Soy estudiante de Ingeniería de Sistemas en quinto semestre, con un fuerte interés en el desarrollo de soluciones tecnológicas que generen impacto real. Me caracterizo por la disciplina, la curiosidad y el compromiso con mi crecimiento profesional. Disfruto trabajar en equipo, asumir responsabilidades y contribuir al liderazgo de proyectos, mientras continúo ampliando mi formación en el ámbito de la ingeniería y la tecnología.# ## ### # 
             </p>
         </td>
     </tr>
