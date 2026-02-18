@@ -83,7 +83,11 @@
         <td width="80%">
             <h4>Biografía</h4>
             <p>
-                Soy estudiante de Ingeniería de Sistemas con una mentalidad orientada al aprendizaje continuo y la mejora constante. Me motiva explorar nuevas tecnologías y entender cómo se conectan entre sí para crear soluciones sólidas. Mi fortaleza está en el diseño y el frontend: me enfoco en construir interfaces bien estructuradas, usables y visualmente consistentes. Creo que una buena arquitectura y una buena experiencia de usuario deben ir de la mano.
+                Soy estudiante de Ingeniería de Sistemas con pasión por aprender cosas nuevas y mejorar constantemente. Me enfoco en el desarrollo frontend y el diseño de interfaces, donde combino estructura técnica con sensibilidad visual para crear experiencias claras, intuitivas y bien construidas.
+
+Además de la ingeniería, participo activamente en proyectos de producción audiovisual, diseño y música, haciendo parte de equipos creativos y técnicos. Cuento con certificación en programación de consolas de iluminación para espectáculos (Avolites), experiencia que ha fortalecido mi capacidad para trabajar bajo presión, asumir responsabilidades y liderar en escenarios de alta exigencia.
+
+Disfruto construir, iterar y perfeccionar cada proyecto en el que participo, siempre buscando entender el fondo de las cosas y llevarlas a un nivel más sólido y estructurado.
             </p>
         </td>
     </tr>
