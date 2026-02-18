@@ -51,7 +51,7 @@
         <td width="80%">
             <h4>Biografía</h4>
             <p>
-                Lorem ipsum dolor sit amet, consectur adapsing elit.
+                aaaaaaaaaaaaa
             </p>
         </td>
     </tr>
