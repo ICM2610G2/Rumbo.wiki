@@ -41,7 +41,7 @@
     </tr>
     <tr>
         <td width="20%" align="center">
-            <img src="https://github.com/samypipe470.png" alt="PFP Samuel Manrique">
+            <img src="https://raw.githubusercontent.com/samypipe470/Resourses/main/yo.jpg">
             <h4>
                 <a href="">
                     Samuel Manrique
