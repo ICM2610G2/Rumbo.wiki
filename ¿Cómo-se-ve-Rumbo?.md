@@ -8,7 +8,7 @@
 </div>
 
 - Pantalla de inicio de Rumbo, con los campos de Inicio de Sesión y Registrarse.
-- Caso de uso relacionado: **UC-09: Registrarse / Iniciar Sesión**.
+- Caso de uso relacionado: UC-09: Registrarse / Iniciar Sesión.
 - Historia de usuario relacionada: Como turista, quiero poder registrarme, para tener guardado mis datos y ubicaciones turísticas.
 
 ---
@@ -21,7 +21,7 @@
 </div>
 
 - Pantalla de inicio de sesión y registro, con los campos de información necesarios para identificar al usuario.
-- Caso de uso relacionado: **UC-09: Registrarse / Iniciar Sesión**.
+- Caso de uso relacionado: UC-09: Registrarse / Iniciar Sesión.
 - Historia de usuario relacionada: Como turista, quiero poder registrarme, para tener guardado mis datos y ubicaciones turísticas.
 
 ---
@@ -72,7 +72,7 @@
 </div>
 
 - Pantallas de lista de chats y comunicación entre usuarios que comparten ubicación.
-- Caso de uso relacionado: **UC-06: Chat con personas en la zona/con mismo destino**.
+- Caso de uso relacionado: UC-06: Chat con personas en la zona/con mismo destino.
 - Historia de usuario relacionada: Como turista, quiero poder chatear con otros turistas para hacer preguntas sobre los lugares.
 
 ---
