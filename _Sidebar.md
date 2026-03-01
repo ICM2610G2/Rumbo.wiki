@@ -10,7 +10,7 @@
 - **[🤳 ¿Cómo se ve Rumbo?](¿Cómo-se-ve-Rumbo%3F)**
   - [📱 Principales Pantallas](¿Cómo-se-ve-Rumbo%3F#principales-pantallas)
 
-- **[📄 Bibliografía](Bibliografía)
+- **[📄 Bibliografía](Bibliografía)**
 ---
 
 ### 📗 Repositorio
