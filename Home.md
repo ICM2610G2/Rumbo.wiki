@@ -5,6 +5,18 @@
 
 ![Modelo Canvas](https://raw.githubusercontent.com/samypipe470/Resourses/main/ModeloCanvass.jpg)
 
+#### ¿Qué problema estamos atendiendo?
+
+Ante las recomendaciones estáticas y poco contextualizadas que pueden encontrar los turistas en internet, y aprovechando el acceso a tecnologías móviles, AppNotResponding planteó Rumbo, una aplicación que enfrenta las frustaciones de los turistas: Descubrir lugares cercanos en tiempo real, tener acceso a información actualizada sobre el lugar al que van a visitar, interactuar con otros turistas que se encuentran en el entorno, hacer planeación ordenada de su viaje o tener una herramienta para enfrentrar los imprevistos que puedan ocurrir durante su viaje. Todo esto a través de una app que se vuelva parte de su rutina, con opciones como las notas ancladas. Buscamos eliminar:
+- Falta de información contextual
+- Falta de interacción social con otros turistas
+- Gestión manual e ineficiente del itinerario
+- Dificultad de acceso a información actualizada
+
+#### ¿A quién estamos dirigidos?
+
+La aplicación está principlamente dirigida para los turistas que buscan una herramienta de planeación de viaje inteligente.
+
 ### 👥 Miembros
 <table>
     <tr>
