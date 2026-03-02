@@ -213,3 +213,140 @@ Usuario "1" --> "*" Itinerario : crea
 Ruta "1" -- "1" Itinerario : genera
 Chat "*" -- "*" Usuario : participantes
 ```
+
+```mermaid
+---
+config:
+  config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: LINEAR_SEGMENTS
+---
+classDiagram
+
+class Mensaje {
+  -id
+  -contenido
+  -fechaHora
+  -tipoMensaje
+  +Mensaje(emisor, chat, contenido, tipo)
+  +editarContenido(nuevoContenido)
+}
+
+class Chat {
+  -id
+  -tipoChat
+  +Chat(nombre, tipo)
+  +agregarParticipante(usuario)
+  +removerParticipante(usuario)
+  +enviarMensaje(emisor, contenido, tipo)
+  +obtenerMensajes()
+}
+
+class Usuario {
+  -longitud
+  -latitud
+  -nombre
+  -email
+  -numeroTelefonico
+  +explorarRecomendaciones()
+  +consultarPuntoDeInteres()
+  +iniciarNavegacion(ruta)
+  +escribirResena(poi)
+  +capturarMultimedia(poi)
+  +dejarNotaAnclada(poi)
+  +unirseAChat(chat)
+  +agregarPOIAItinerario(poi)
+  +actualizarUbicacion()
+}
+
+class NotaAnclada {
+  -id
+  -contenido
+  -fechaCreacion
+  -latitud
+  -longitud
+  -privacidad
+  +NotaAnclada(autor, lugar, contenido, radioVisibilidad)
+  +editarContenido(nuevoContenido)
+}
+
+class Multimedia {
+  -id
+  -url
+  -fechaCaptura
+  -descripcion
+  +Multimedia(autor, tipo, url, fechaCaptura, descripcion)
+  +actualizarDescripcion(nuevaDescripcion)
+}
+
+class Ruta {
+  -distanciaTotal
+  -tiempoEstimado
+  -puntos: List~Ubicacion~
+  +calcularDistanciaTotal()
+  +recalcular(posActual)
+  +obtenerSiguienteIndicacion()
+}
+
+class Itinerario {
+  -id
+  -fechaCreacion
+  -fechaViaje
+  -estado
+  +Itinerario(propietario, fechaViaje)
+  +agregarLugar(lugar)
+  +removerLugar(lugar)
+  +obtenerLugares()
+  +cambiarEstado(nuevoEstado)
+  +calcularCostoTotal()
+}
+
+class LugarTuristico {
+  -nombre
+  -descripcion
+  -categoria
+  -longitud
+  -latitud
+  -horarioApertura
+  -horarioCierre
+  -costoEntrada
+  +LugarTuristico(nombre, descripcion, categoria, ubicacion, apertura, cierre, costo)
+  +obtenerResenas()
+  +calcularCalificacionPromedio()
+  +obtenerNotasAncladas()
+}
+
+class Resena {
+  -calificacion
+  -comentario
+  -fecha
+  +Resena(autor, lugar, calificacion, comentario, fecha)
+  +editarComentario(nuevoComentario)
+  +actualizarCalificacion(nuevaCalificacion)
+}
+class ParadaItinerario {
+  -id
+  -orden
+  +actualizarOrden(orden)
+}
+
+class ChatMismoDestino{
+ 
+}
+
+Chat "1" *-- "0..*" Mensaje
+Usuario "1" -- "0..*" Mensaje : envia
+Usuario "1" -- "*" NotaAnclada : escribe
+NotaAnclada "1" *-- "0..1" Multimedia : tiene
+Resena "1" *-- "0..1" Multimedia : tiene
+Usuario "1" -- "0..*" Resena : escribe
+LugarTuristico "1" -- "0..*" Resena : tiene
+Usuario "1" --> "*" Itinerario : crea
+Ruta "1" -- "1" Itinerario : genera
+ Chat "*" -- "*" Usuario : participantes
+Itinerario "1" *-- "*" ParadaItinerario : contiene
+ParadaItinerario "*" --> "1" LugarTuristico : referencia
+ChatMismoDestino --|> Chat
+ChatMismoDestino --> LugarTuristico
+```
