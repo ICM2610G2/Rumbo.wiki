@@ -1,5 +1,7 @@
 # Casos de Uso e Historias de Usuario
 
+## Casos de Uso
+
 ### **UC-01:** Mostrar Recomendaciones Turísticas Contextuales
 - Actor: Turista
 - Descripción: El sistema detecta la ubicación del usuario y muestra automáticamente una lista de puntos de interés (POI) cercanos ordenados por relevancia y distancia.
@@ -78,16 +80,19 @@ Para esto:
 - Descripción: El usuario crea una nueva cuenta en la aplicación proporcionando sus datos personales básicos (nombre, celular, correo, contraseña).
 
 ***
-- Como turista, quiero recibir recomendaciones de lugares turísticos, para poder descubrir sitios nuevos rápidamente
-- Como turista, quiero poder ver información detallada de un lugar, para poder decidir si está dentro de mis intereses turísticos
-- Como turista, quiero poder añadir puntos turísticos a mi itinerario, para tener un mejor control del tiempo a la hora de visitar lugares
-- Como turista, quiero poder llegar de forma guiada a un lugar turístico, para evitar confusiones y pérdida de tiempo para llegar al lugar
-- Como turista, quiero poder dejar reseñas de los lugares visitados, para que estas sirvan de referencia para futuros turistas
-- Como turista, quiero poder tomar fotos del lugar visitado, para poder compartir recomendaciones fotográficas con otros turistas de la plataforma
-- Como turista, quiero que la interfaz de la aplicación de ajuste automáticamente según la luz del sol, para poder leer la pantalla correctamente sin sobrecargar la vista
-- Como turista, quiero poder chatear con otros turistas, para poder hacer preguntas respecto a los lugares turísticos 
-- Como turista, quiero poder dejar notas ancladas a un lugar, para que otros turistas las vean o verlas yo mismo si vuelvo a visitar el lugar
-- Como turista, quiero poder registrarme, para poder tener guardado mis datos y ubicaciones turísticas
+## Historias de Usuario
+
+- Como turista, quiero recibir recomendaciones personalizadas de lugares turísticos cercanos a mi ubicación actual, para descubrir sitios nuevos de forma rápida y relevante sin necesidad de buscarlos manualmente.
+- Como turista, quiero acceder a la información completa de un punto de interés (descripción, fotos, horarios, calificación y reseñas), para decidir si el lugar se ajusta a mis intereses antes de visitarlo o agregarlo a mi itinerario.
+- Como turista, quiero iniciar una navegación paso a paso desde mi ubicación actual hasta el lugar turístico que deseo visitar, para llegar al destino sin confusiones, ahorrando tiempo y evitando perderme en un entorno desconocido.
+- Como turista, quiero agregar POIs a un itinerario diario, y visualizarlos en orden en la pantalla de Itinerario, para organizar mis visitas con anticipación y tener un mejor control del tiempo durante el recorrido.
+- Como turista, quiero escribir una reseña con texto, calificación de 1 a 5 estrellas e imágenes del lugar que visité, para que mi experiencia sirva de referencia útil para otros turistas que planeen visitar ese lugar.
+- Como turista, quiero usar la cámara del dispositivo desde la aplicación para capturar fotos del lugar que estoy visitando y adjuntarlas a reseñas o notas, para compartir recomendaciones fotográficas visuales con otros turistas de la plataforma directamente desde la app.
+- Como turista, quiero que la aplicación cambie automáticamente entre tema claro y oscuro a partir del lugar en el que me encuentre, para leer la pantalla con comodidad en cualquier condición de iluminación sin tener que ajustar la configuración manualmente.
+- Como turista, quiero acceder a un chat grupal con turistas que se encuentran en mi misma zona o que se dirigen al mismo destino de mi itinerario, para hacer preguntas, compartir consejos y coordinar visitas con otras personas.
+- Como turista, quiero crear notas de texto o con imágenes vinculadas a un punto geográfico específico, eligiendo si son públicas (visibles para otros turistas cercanos) o privadas (solo para mí), para compartir información útil sobre el lugar con futuros visitantes o guardar recordatorios personales para cuando regrese.
+- Como turista, quiero crear una cuenta proporcionando mi nombre completo, celular, correo electrónico y contraseña, para tener un perfil propio donde se guarden mis datos, itinerarios, reseñas y notas turísticas de forma persistente.
+- Como turista, quiero autenticarme con mi correo y contraseña para acceder a mi cuenta personal, para acceder a mi itinerario, reseñas y notas ancladas.
 
 ***
 # Modelo de Dominio
