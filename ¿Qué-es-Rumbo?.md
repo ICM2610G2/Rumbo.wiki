@@ -1,62 +1,79 @@
 # Casos de Uso e Historias de Usuario
 
-UC-01: Mostrar Recomendaciones Turísticas Contextuales
+### **UC-01:** Mostrar Recomendaciones Turísticas Contextuales
 - Actor: Turista
-- Descripción: El sistema detecta la ubicación del usuario y muestra automáticamente una lista de puntos de interés (POI) cercanos ordenados por relevancia y distancia..
+- Descripción: El sistema detecta la ubicación del usuario y muestra automáticamente una lista de puntos de interés (POI) cercanos ordenados por relevancia y distancia.
+
 Para esto:
 - El usuario ha iniciado sesión.
 - Tiene el GPS activado.
 - Ha otorgado permisos de ubicación a la aplicación.
-UC-02: Explorar Punto de Interés
+
+### **UC-02:** Explorar Punto de Interés
 - Actor: Turista
 - Descripción: El usuario accede a la información completa de un POI: nombre, descripción, galería de fotos, calificación promedio, reseñas, horarios y ubicación en mapa.
 Para esto:
 - El usuario ha iniciadio sesión.
 - El POI existe en el sistema.
-UC-03: Capturar Imagen del Lugar
+
+### **UC-03:** Capturar Imagen del Lugar
 - Actor: Turista
 - Descripción: El usuario utiliza la cámara del dispositivo para tomar una o más fotografías del sitio que está visitando. Las imágenes pueden adjuntarse a una reseña o a una nota anclada geográficamente.
+
 Para esto:
 - El usuario ha iniciado sesión.
 - Ha otorgado permisos de cámara.
-UC-04: Dejar reseña lugar turístico
+
+### **UC-04:** Dejar reseña lugar turístico
 - Actor: Turista
 - Descripción: El usuario puede escribir una reseña textual de un POI, adjuntar imágenes capturadas en el lugar y asignar una calificación de 1 a 5 estrellas. La reseña queda publicada y visible para otros usuarios..
+
 Para esto:
 - El usuario ha iniciado sesión.
 - El POI existe en el sistema.
-UC-05: Ajustar Interfaz según Luz Ambiental
+
+### **UC-05:** Ajustar Interfaz según Luz Ambiental
 - Actor: Sistema
 - Descripción: El sistema monitorea el nivel de iluminación ambiental y ajusta la interfaz según iluminación a modo claro u oscuro.
+
 Para esto:
 - Uso del sensor de luminosidad.
-UC-06: Chat con personas en la zona/con mismo destino
+
+### **UC-06:** Chat con personas en la zona/con mismo destino
 - Actor: Turista
 - Descripción: El usuario accede a un chat grupal  del área geográfica donde se encuentra actualmente o del próximo destino de su itinerario. Esto permite interactuar con otros turistas para compartir consejos, coordinar visitas o resolver dudas en tiempo real.
+
 Para esto:
 - El usuario ha iniciado sesión.
 - El usuario ha otorgado permisos de ubicación a la aplicación.
 - El GPS está activado.
-UC-07: Dejar notas ancladas geográficamente
+
+### **UC-07:** Dejar notas ancladas geográficamente
 - Actor: Turista
 - Descripción: El turista puede crear notas de texto (y opcionalmente imágenes) vinculadas a un punto geográfico específico. Las notas públicas son visibles para otros usuarios que se acerquen al lugar; las privadas funcionan como recordatorios personales.
+
 Para esto:
 - Usuario ha iniciado sesión.
 - Ha otorgado permisos de ubicación.
 - El GPS está activado.
 - Usuario debe estar dentro del radio del lugar.
-UC-08: Añadir POI al itinerario
+
+### **UC-08:** Añadir POI al itinerario
 - Actor: Turista
 - Descripción: El turista puede añadir a su itinerario los POIs sugeridos por el sistema mediante la pantalla de Plan, y ver su itinerario en la pantalla Itinerario.
+
 Para esto:
 - El usuario ha iniciado sesión.
 - El POI seleccionado existe en el sistema.
-UC-09: Iniciar Sesión
+
+### **UC-09:** Iniciar Sesión
 - Actor: Turista
 - Descripción: El usuario se autentica en la aplicación a través de su correo y contraseña.
+
 Para esto:
 - El usuario debe estar registrado en la aplicación
-UC-10: Registrarse
+
+### **UC-10:** Registrarse
 - Actor: Turista
 - Descripción: El usuario crea una nueva cuenta en la aplicación proporcionando sus datos personales básicos (nombre, celular, correo, contraseña).
 
