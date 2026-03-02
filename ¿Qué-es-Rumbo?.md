@@ -82,7 +82,7 @@ Para esto:
 ***
 ## Historias de Usuario
 
-- Como turista, quiero recibir recomendaciones personalizadas de lugares turísticos cercanos a mi ubicación actual, para descubrir sitios nuevos de forma rápida y relevante sin necesidad de buscarlos manualmente.
+- Como turista, quiero recibir recomendaciones personalizadas de lugares turísticos cercanos a mi ubicación actual, ordenados por cercanía, para descubrir sitios nuevos de forma rápida y relevante sin necesidad de buscarlos manualmente.
 - Como turista, quiero acceder a la información completa de un punto de interés (descripción, fotos, horarios, calificación y reseñas), para decidir si el lugar se ajusta a mis intereses antes de visitarlo o agregarlo a mi itinerario.
 - Como turista, quiero iniciar una navegación paso a paso desde mi ubicación actual hasta el lugar turístico que deseo visitar, para llegar al destino sin confusiones, ahorrando tiempo y evitando perderme en un entorno desconocido.
 - Como turista, quiero agregar POIs a un itinerario diario, y visualizarlos en orden en la pantalla de Itinerario, para organizar mis visitas con anticipación y tener un mejor control del tiempo durante el recorrido.
