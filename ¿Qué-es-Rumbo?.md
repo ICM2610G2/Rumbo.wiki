@@ -21,13 +21,11 @@
 ```mermaid
 ---
 config:
-  config:
   layout: elk
   elk:
     nodePlacementStrategy: LINEAR_SEGMENTS
 ---
 classDiagram
-
 class Mensaje {
   -id
   -contenido
@@ -36,7 +34,6 @@ class Mensaje {
   +Mensaje(emisor, chat, contenido, tipo)
   +editarContenido(nuevoContenido)
 }
-
 class Chat {
   -id
   -tipoChat
@@ -46,13 +43,14 @@ class Chat {
   +enviarMensaje(emisor, contenido, tipo)
   +obtenerMensajes()
 }
-
 class Usuario {
-  -longitud
-  -latitud
+  -id
   -nombre
   -email
-  -numeroTelefonico
+  -phone
+  -profilePictureUrl
+  -longitud
+  -latitud
   +explorarRecomendaciones()
   +consultarPuntoDeInteres()
   +iniciarNavegacion(ruta)
@@ -63,36 +61,50 @@ class Usuario {
   +agregarPOIAItinerario(poi)
   +actualizarUbicacion()
 }
-
 class NotaAnclada {
   -id
+  -autorId
+  -autorNombre
+  -autorAvatarUrl
+  -publica
   -contenido
-  -fechaCreacion
+  -imagenUrl
+  -timestamp
   -latitud
   -longitud
-  -privacidad
-  +NotaAnclada(autor, lugar, contenido, radioVisibilidad)
   +editarContenido(nuevoContenido)
+  +NotaAnclada(autorId, autorNombre, autorAvatarUrl, publica, contenido, imagenUrl, timestamp, latitud, longitud)
 }
-
-class Multimedia {
-  -id
-  -url
-  -fechaCaptura
-  -descripcion
-  +Multimedia(autor, tipo, url, fechaCaptura, descripcion)
-  +actualizarDescripcion(nuevaDescripcion)
+class Place {
+  <<dataclass>>
+  +id
+  +name
+  +description
+  +openHours
+  +price
+  +latitude
+  +longitude
+  +rating
+  +reviews
+  +imageUrl
 }
-
+class Review {
+  <<dataclass>>
+  +id
+  +authorName
+  +authorProfilePhotoUrl
+  +rating
+  +text
+  +time
+}
 class Ruta {
   -distanciaTotal
   -tiempoEstimado
-  -puntos: List~Ubicacion~
+  -puntos
   +calcularDistanciaTotal()
   +recalcular(posActual)
   +obtenerSiguienteIndicacion()
 }
-
 class Itinerario {
   -id
   -fechaCreacion
@@ -105,45 +117,73 @@ class Itinerario {
   +cambiarEstado(nuevoEstado)
   +calcularCostoTotal()
 }
-
-class LugarTuristico {
-  -nombre
-  -descripcion
-  -categoria
-  -longitud
-  -latitud
-  -horarioApertura
-  -horarioCierre
-  -costoEntrada
-  +LugarTuristico(nombre, descripcion, categoria, ubicacion, apertura, cierre, costo)
-  +obtenerResenas()
-  +calcularCalificacionPromedio()
-  +obtenerNotasAncladas()
-}
-
-class Resena {
-  -calificacion
-  -comentario
-  -fecha
-  +Resena(autor, lugar, calificacion, comentario, fecha)
-  +editarComentario(nuevoComentario)
-  +actualizarCalificacion(nuevaCalificacion)
-}
 class ParadaItinerario {
   -id
   -orden
   +actualizarOrden(orden)
 }
+class AuthResult {
+  <<sealed>>
+  Idle
+  Loading
+  Success
+  Error(message)
+}
+class LoginState {
+  <<dataclass>>
+  +email
+  +password
+  +authResult
+  +hasBiometricCredentials
+}
+class LoginViewModel {
+  <<ViewModel>>
+  -auth
+  -loginState
+  -encryptedPrefs
+  +initPrefs(context)
+  +updateEmail(newValue)
+  +updatePassword(newValue)
+  +loginWithEmailPassword()
+  +loginWithBiometric(activity)
+  -firebaseSignIn(email, password)
+  -saveCredentials(email, password)
+  -getCredentials()
+  -hasCredentials()
+  -clearCredentials()
+}
+class RegisterState {
+  <<dataclass>>
+  +name
+  +phone
+  +email
+  +password
+  +country
+}
+class RegisterViewModel {
+  <<ViewModel>>
+  -registerState
+  +registerState
+  +updateName(newValue)
+  +updatePhone(newValue)
+  +updateEmail(newValue)
+  +updatePassword(newValue)
+  +updateCountry(newValue)
+}
 
 Chat "1" *-- "0..*" Mensaje
 Usuario "1" -- "0..*" Mensaje : envia
-Usuario "1" -- "*" NotaAnclada : escribe
-NotaAnclada "1" *-- "0..1" Multimedia : tiene
-Resena "1" *-- "0..1" Multimedia : tiene
-Usuario "1" -- "0..*" Resena : escribe
-LugarTuristico "1" -- "0..*" Resena : tiene
+Usuario "1" -- "0..*" NotaAnclada : escribe
+Usuario "1" -- "0..*" Review : escribe
+Place "1" *-- "0..*" Review : tiene
 Usuario "1" --> "*" Itinerario : crea
 Ruta "1" -- "1" Itinerario : genera
 Chat "*" -- "*" Usuario : participantes
 Itinerario "1" *-- "*" ParadaItinerario : contiene
-ParadaItinerario "*" --> "1" LugarTuristico : referencia```
+ParadaItinerario "*" --> "1" Place : referencia
+LoginViewModel "1" *-- "1" LoginState : estado
+LoginState "1" --> "1" AuthResult : contiene
+LoginViewModel ..> Usuario : autentica
+RegisterViewModel "1" *-- "1" RegisterState : estado
+RegisterViewModel ..> Usuario : crea
+```
