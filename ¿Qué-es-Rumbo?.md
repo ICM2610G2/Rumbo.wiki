@@ -187,3 +187,464 @@ LoginViewModel ..> Usuario : autentica
 RegisterViewModel "1" *-- "1" RegisterState : estado
 RegisterViewModel ..> Usuario : crea
 ```
+
+```mermaid
+classDiagram
+    %% Herencias externas
+    class ViewModel {
+        <<Android Jetpack>>
+    }
+    class AndroidViewModel {
+        <<Android Jetpack>>
+    }
+    class FragmentActivity {
+        <<Android AppCompat>>
+    }
+    class SensorEventListener {
+        <<interface>>
+        +onSensorChanged(SensorEvent event)
+        +onAccuracyChanged(Sensor sensor, int accuracy)
+    }
+
+    %% Main Activity y Navegación
+    class MainActivity {
+        +requestPermission: ActivityResultLauncher
+        +onCreate(savedInstanceState: Bundle?)
+        +onResume()
+        +onPause()
+        +onNewIntent(intent: Intent)
+    }
+    FragmentActivity <|-- MainActivity
+    SensorEventListener <|.. MainActivity
+
+    %% Modelos de datos
+    class User {
+        +id: String
+        +name: String
+        +lastname: String
+        +email: String
+        +phone: String
+        +latitude: Double
+        +longitude: Double
+        +altitude: Double
+        +profilePictureUrl: String?
+        +sharingLocation: Boolean
+        +activity: String?
+        +isOnline: Boolean
+        +lastSeenAt: Long
+    }
+
+    class ChatConversation {
+        +chatId: String
+        +otherUserId: String
+        +otherUserName: String
+        +otherUserPhotoUrl: String?
+        +otherUserActivity: String?
+        +isOtherUserOnline: Boolean
+        +lastMessage: String
+        +lastMessageTimestamp: Long
+        +unreadCount: Int
+    }
+
+    class GroupChat {
+        +placeId: String
+        +placeName: String
+        +placePhotoUrl: String?
+        +lastMessage: String
+        +lastMessageTimestamp: Long
+        +unreadCount: Int
+        +mutedBy: Map~String, Boolean~
+    }
+
+    class ChatMessage {
+        +id: String
+        +senderId: String
+        +senderName: String
+        +text: String
+        +timestamp: Long
+        +type: String
+        +placeId: String?
+        +mediaUrl: String?
+        +seenBy: Map~String, Boolean~
+    }
+
+    class DropNote {
+        +id: String
+        +creatorId: String
+        +content: String
+        +imageUrl: String?
+        +timestamp: Long
+        +latitude: Double
+        +longitude: Double
+        +public: Boolean
+    }
+
+    class Place {
+        +id: String
+        +name: String
+        +address: String
+        +description: String?
+        +openHours: List~String~?
+        +price: String?
+        +latitude: Double
+        +longitude: Double
+        +rating: Double?
+        +reviews: List~Review~
+        +imageUrl: String?
+    }
+
+    class Review {
+        +id: String
+        +user: User
+        +authorName: String
+        +authorProfilePhotoUrl: String?
+        +rating: Float
+        +text: String
+        +photoUrl: String?
+        +time: Long
+    }
+    Review --> User : reviews written by
+
+    class VisitedPlace {
+        +placeId: String
+        +placeName: String
+        +address: String
+        +latitude: Double
+        +longitude: Double
+        +imageUrl: String?
+        +city: String
+        +visitedAt: Long
+    }
+
+    Place "1" *-- "0..*" Review : contains
+
+    %% Estados de UI
+    class AuthResult {
+        <<sealed>>
+    }
+    class Idle
+    class Loading
+    class Success
+    class Error {
+        +message: String
+    }
+    AuthResult <|-- Idle
+    AuthResult <|-- Loading
+    AuthResult <|-- Success
+    AuthResult <|-- Error
+
+    class LoginState {
+        +email: String
+        +password: String
+        +authResult: AuthResult
+        +hasBiometricCredentials: Boolean
+    }
+    LoginState --> AuthResult
+
+    class RegisterState {
+        +name: String
+        +lastname: String
+        +phone: String
+        +email: String
+        +password: String
+        +photoUri: Uri?
+        +isLoading: Boolean
+        +firebaseError: String
+    }
+
+    class ProfileState {
+        +isSavingProfile: Boolean
+        +profileError: String
+        +profileSuccess: String
+        +itineraryHistory: Map~String, List~VisitedPlace~~
+        +userDropNotes: List~DropNote~
+    }
+    ProfileState --> VisitedPlace
+    ProfileState --> DropNote
+
+    class ChatListState {
+        +directChats: List~ChatConversation~
+        +groupChats: List~GroupChat~
+        +selectedChatId: String
+        +selectedChatTitle: String
+        +selectedChatPhoto: String?
+        +selectedChatIsOnline: Boolean
+        +isGroupChat: Boolean
+    }
+    ChatListState --> ChatConversation
+    ChatListState --> GroupChat
+
+    class ChatThreadState {
+        +messages: List~ChatMessage~
+        +isSending: Boolean
+        +messageAuthors: Map~String, User~
+        +lastReadTimestamp: Long
+        +otherUserIsOnline: Boolean
+    }
+    ChatThreadState --> ChatMessage
+    ChatThreadState --> User
+
+    class DropNoteState {
+        +dropNotes: List~DropNote~
+        +dropNoteAuthors: Map~String, User~
+        +isUploadingNote: Boolean
+        +noteUploadError: String
+    }
+    DropNoteState --> DropNote
+    DropNoteState --> User
+
+    class FriendsState {
+        +friends: List~User~
+        +searchResults: List~User~
+        +isSearching: Boolean
+        +searchError: String?
+        +friendIds: Set~String~
+        +pendingRequests: List~User~
+        +sentRequestIds: Set~String~
+    }
+    FriendsState --> User
+
+    class MyMarker {
+        +position: LatLng
+        +title: String
+        +snippet: String
+    }
+
+    class HeatmapCluster {
+        +position: LatLng
+        +count: Int
+    }
+
+    class MapState {
+        +userMarker: MyMarker
+        +additionalMarker: MyMarker
+        +additionalMarkerVisible: Boolean
+        +routePoints: List~LatLng~
+        +userRoutePoints: List~LatLng~
+        +userRouteVisible: Boolean
+        +place: String
+        +centerInUserFirstTime: Boolean
+        +lastSafeLatLng: LatLng
+        +isHeatmapVisible: Boolean
+        +heatmapClusters: List~HeatmapCluster~
+        +heatmapPoints: List~LatLng~
+    }
+    MapState --> MyMarker
+    MapState --> HeatmapCluster
+
+    class PlaceState {
+        +availablePlaces: List~Place~
+        +itinerary: List~Place~
+        +selectedPlace: Place?
+        +previewedPlace: Place?
+        +searchQuery: String
+        +focusLocation: LatLng?
+    }
+    PlaceState --> Place
+
+    class UserLocationState {
+        +latitude: Double
+        +longitude: Double
+        +altitude: Double
+    }
+
+
+    %% ViewModels
+    class LoginViewModel {
+        -auth: FirebaseAuth
+        -_loginState: MutableStateFlow~LoginState~
+        +loginState: StateFlow~LoginState~
+        -encryptedPrefs: SharedPreferences?
+        +initPrefs(context: Context)
+        +updateEmail(newValue: String)
+        +updatePassword(newValue: String)
+        +loginWithEmailPassword()
+        +loginWithBiometric(activity: FragmentActivity)
+        -firebaseSignIn(email: String, password: String)
+        -saveCredentials(email: String, password: String)
+        -getCredentials() Pair~String, String~?
+        -hasCredentials() Boolean
+        -clearCredentials()
+    }
+    ViewModel <|-- LoginViewModel
+    LoginViewModel --> LoginState : manages
+
+    class RegisterViewModel {
+        -auth: FirebaseAuth
+        -dbRef: DatabaseReference
+        -_registerState: MutableStateFlow~RegisterState~
+        +registerState: StateFlow~RegisterState~
+        -encryptedPrefs: SharedPreferences?
+        -initPrefs(context: Context)
+        -saveCredentials(email: String, password: String)
+        +updateName(name: String)
+        +updateLastname(lastname: String)
+        +updatePhone(phone: String)
+        +updateEmail(email: String)
+        +updatePassword(password: String)
+        +updatePhoto(uri: Uri?)
+        +isFormValid() Boolean
+        +register(context: Context, onSuccess: () -> Unit)
+        -saveUserToDatabase(...)
+    }
+    ViewModel <|-- RegisterViewModel
+    RegisterViewModel --> RegisterState : manages
+
+    class ItineraryHistoryViewModel {
+        -dbHistory: DatabaseReference
+        -dayFormatter: DateTimeFormatter
+        +markPlaceVisitedIfNeeded(userId: String, place: Place?, userLat: Double, userLng: Double, context: Context)
+        -resolveCity(context: Context, place: Place) String
+        -toFirebaseKey(raw: String) String
+    }
+    ViewModel <|-- ItineraryHistoryViewModel
+
+    class ProfileViewModel {
+        -auth: FirebaseAuth
+        -dbUsers: DatabaseReference
+        -dbDropNotes: DatabaseReference
+        -dbItineraryHistory: DatabaseReference
+        -_uiState: MutableStateFlow~ProfileState~
+        +uiState: StateFlow~ProfileState~
+        +updateProfile(user: User, name: String, lastname: String, phone: String, photoUri: Uri?, onSuccess: () -> Unit)
+        +loadItineraryHistory(uid: String)
+        +loadUserDropNotes(uid: String)
+    }
+    ViewModel <|-- ProfileViewModel
+    ProfileViewModel --> ProfileState : manages
+
+    class ChatViewModel {
+        -auth: FirebaseAuth
+        -db: FirebaseDatabase
+        -dbChats: DatabaseReference
+        -dbUsers: DatabaseReference
+        -dbGroupChats: DatabaseReference
+        -_uiState: MutableStateFlow~ChatListState~
+        +uiState: StateFlow~ChatListState~
+        +listenToDirectChats(myUid: String)
+        +listenToGroupChats(itinerary: List~Place~)
+        +selectDirectChat(chatId: String, chatTitle: String, photoUrl: String?, isOnline: Boolean)
+        +selectGroupChat(placeId: String, placeName: String, photoUrl: String?)
+        +getOrCreateDirectChatId(myUid: String, friendUid: String) String
+        +leaveGroup(placeId: String)
+        +muteGroup(placeId: String)
+        +unmuteGroup(placeId: String)
+    }
+    ViewModel <|-- ChatViewModel
+    ChatViewModel --> ChatListState : manages
+
+    class ChatThreadViewModel {
+        -auth: FirebaseAuth
+        -db: FirebaseDatabase
+        -storage: FirebaseStorage
+        -_uiState: MutableStateFlow~ChatThreadState~
+        +uiState: StateFlow~ChatThreadState~
+        +listenToMessages(chatId: String)
+        +listenToGroupMessages(placeId: String)
+        +sendMessage(chatId: String, text: String)
+        +sendGroupMessage(placeId: String, senderName: String, text: String)
+        +sendLocationMessage(...)
+        +sendMediaMessage(...)
+        +markChatAsRead(chatId: String, isGroup: Boolean)
+    }
+    ViewModel <|-- ChatThreadViewModel
+    ChatThreadViewModel --> ChatThreadState : manages
+
+    class DropNoteViewModel {
+        -dbDropNotes: DatabaseReference
+        -dbUsers: DatabaseReference
+        -userCache: MutableMap~String, User~
+        -_uiState: MutableStateFlow~DropNoteState~
+        +uiState: StateFlow~DropNoteState~
+        -fetchDropNotes()
+        -resolveUsersAndEmit(rawNotes: List~DropNote~)
+        +uploadAndSaveDropNote(...)
+        +deleteDropNote(...)
+    }
+    ViewModel <|-- DropNoteViewModel
+    DropNoteViewModel --> DropNoteState : manages
+
+    class FriendsViewModel {
+        -auth: FirebaseAuth
+        -dbUsers: DatabaseReference
+        -dbFriendships: DatabaseReference
+        -dbRequests: DatabaseReference
+        -dbSentRequests: DatabaseReference
+        -_uiState: MutableStateFlow~FriendsState~
+        +uiState: StateFlow~FriendsState~
+        +searchUserByName(query: String)
+        +searchUsersByContacts(emails: Set~String~, phones: Set~String~)
+        +addFriend(targetUid: String)
+        +acceptFriendRequest(senderUid: String)
+        +declineFriendRequest(senderUid: String)
+        +clearSearch()
+    }
+    ViewModel <|-- FriendsViewModel
+    FriendsViewModel --> FriendsState : manages
+
+    class MapViewModel {
+        -_uiState: MutableStateFlow~MapState~
+        +uiState: StateFlow~MapState~
+        -fetchHeatmapPoints()
+        +toggleHeatmap()
+        +updatePlace(place: String)
+        +updateCenterInUserFirstTime()
+        +updateUserMarker(lat: Double, lng: Double)
+        +updateAdditionalMarker(position: LatLng, title: String)
+        +cancelAdditionalMarkerVisibility()
+        +updateRoutePoints(points: List~LatLng~)
+        +updateUserRouteVisible()
+        +updateLastSafeLatLng(lat: Double, lng: Double)
+        +updateUserRoutePoints(points: List~LatLng~)
+    }
+    ViewModel <|-- MapViewModel
+    MapViewModel --> MapState : manages
+
+    class PlacesViewModel {
+        -_uiState: MutableStateFlow~PlaceState~
+        +uiState: StateFlow~PlaceState~
+        -rawNearbyPlaces: List~Place~
+        -rawSearchPlaces: List~Place~
+        -firebaseReviews: Map~String, List~Review~~
+        -observeReviews()
+        +updatePlaces(list: List~Place~)
+        +onSearchQueryChanged(query: String, context: Context)
+        +addToItinerary(place: Place)
+        +removeFromItinerary(place: Place)
+        +selectForNavigation(place: Place?)
+        +showPreview(place: Place?)
+        +searchAndShowNearestPlace(...)
+        +clearForNavigation()
+        +focusOnLocation(latLng: LatLng)
+        +clearFocusLocation()
+        +uploadAndSaveReview(...)
+    }
+    ViewModel <|-- PlacesViewModel
+    PlacesViewModel --> PlaceState : manages
+
+    class UserLocationViewModel {
+        +context: Application
+        +locationClient: FusedLocationProviderClient
+        +locationCallback: LocationCallback
+        -_uiState: MutableStateFlow~UserLocationState~
+        +uiState: StateFlow~UserLocationState~
+        +updateVel()
+    }
+    AndroidViewModel <|-- UserLocationViewModel
+    UserLocationViewModel --> UserLocationState : manages
+
+    class UserViewModel {
+        -auth: FirebaseAuth
+        -database: FirebaseDatabase
+        -dbRef: DatabaseReference
+        -connectedRef: DatabaseReference
+        -_currentUserState: MutableStateFlow~User?~
+        +currentUserState: StateFlow~User?~
+        -setupPresence(uid: String)
+        -fetchUserData(uid: String)
+        +toggleLocationSharing(isSharing: Boolean)
+        +updateActivity(activity: String?)
+    }
+    ViewModel <|-- UserViewModel
+    UserViewModel --> User : holds current user state
+```
