@@ -14,6 +14,14 @@
 - Como turista, quiero crear notas de texto (con la posibilidad de tener imágenes vinculadas) a un punto geográfico específico, que sean visibles por 12 horas para todos y luego como recuerdos privados, para compartir información útil sobre el lugar con futuros visitantes o guardar recordatorios personales para cuando regrese.
 - Como turista, quiero crear una cuenta proporcionando mi nombre completo, celular, correo electrónico y contraseña, para tener un perfil propio donde se guarden mis datos, itinerarios, reseñas y notas turísticas de forma persistente.
 - Como turista, quiero autenticarme con mi correo y contraseña para acceder a mi cuenta personal, para acceder a mi itinerario, reseñas y notas ancladas.
+- Como turista registrado, quiero iniciar sesión utilizando la biometría de mi dispositivo (huella dactilar o reconocimiento facial), para acceder de manera rápida y segura a mi cuenta sin tener que escribir mi contraseña manualmente cada vez.
+- Como turista, quiero buscar a otros usuarios por su nombre o sincronizar los contactos de mi celular (correos y teléfonos), para encontrar y conectar fácilmente con amigos míos que ya estén registrados en la aplicación.
+- Como turista, quiero enviar, aceptar o rechazar solicitudes de amistad, para gestionar mi lista de amigos y controlar quiénes pueden interactuar conmigo y ver mi ubicación.
+- Como turista, quiero iniciar un chat privado directo con cualquiera de mis amigos agregados, para conversar de manera privada, compartir planes y coordinar encuentros cara a cara.
+- Como turista, quiero enviar mi ubicación en tiempo real, fotos o notas de voz en los chats (grupales o individuales), para dar indicaciones precisas de dónde estoy o compartir multimedia con mis amigos de viaje.
+- Como turista, quiero tener la opción de activar o desactivar en cualquier momento el compartir mi ubicación geográfica en tiempo real, para mantener mi privacidad cuando lo desee o permitir que mis amigos me localicen durante las rutas turísticas.
+- Como turista, quiero visualizar un mapa de calor con la concentración de otros turistas en tiempo real, para evitar aglomeraciones o, por el contrario, encontrar las zonas más populares y activas del momento.
+- Como turista, quiero que la aplicación detecte de manera automática y en segundo plano cuando visito un lugar de mi itinerario, para llevar un registro organizado (historial de visitas) de las ciudades y lugares que he conocido sin tener que marcarlo manualmente.
 
 ***
 # Modelo de Dominio
