@@ -648,3 +648,135 @@ classDiagram
     ViewModel <|-- UserViewModel
     UserViewModel --> User : holds current user state
 ```
+
+```mermaid
+erDiagram
+
+    users {
+        string id PK
+        string name
+        string lastname
+        string email
+        string phone
+        string profilePictureUrl
+        float latitude
+        float longitude
+        float altitude
+        boolean sharingLocation
+    }
+
+    tokens {
+        string userId PK "FK -> users.id"
+        string fcmToken
+    }
+
+    friendships {
+        string userId PK "FK -> users.id"
+        string friendId PK "FK -> users.id"
+        boolean status
+    }
+
+    chats {
+        string chatId PK
+        string lastMessage
+        int lastMessageTimestamp
+        string lastSenderId FK
+        array participants "userId[]"
+        map lastReadBy "userId -> timestamp"
+        map unreadCounts "userId -> count"
+    }
+
+    messages {
+        string chatId PK "FK -> chats.chatId"
+        string messageId PK
+        string id
+        string senderId FK
+        string senderName
+        string text
+        string type "text | image"
+        string mediaUrl
+        int timestamp
+        map seenBy "userId -> boolean"
+    }
+
+    groupChats {
+        string groupChatId PK
+        string placeId
+        string placeName
+        map participants "userId -> boolean"
+        map lastReadBy "userId -> timestamp"
+        map unreadCounts "userId -> count"
+    }
+
+    groupMessages {
+        string groupChatId PK "FK -> groupChats.groupChatId"
+        string messageId PK
+        string id
+        string senderId FK
+        string senderName
+        string text
+        string type "text | image"
+        string mediaUrl
+        int timestamp
+        map seenBy "userId -> boolean"
+    }
+
+    dropNotes {
+        string id PK
+        string creatorId FK
+        string content
+        float latitude
+        float longitude
+        boolean public
+        int timestamp
+    }
+
+    places_reviews {
+        string placeId PK
+        string reviewId PK
+        string id
+        string authorName
+        int rating
+        string text
+        int time
+        string user FK
+    }
+
+    itineraries {
+        string userId PK "FK -> users.id"
+        string placeId PK
+        string name
+        string address
+        string description
+        string imageUrl
+        float latitude
+        float longitude
+        string openHours
+        float rating
+    }
+
+    itineraryHistory {
+        string userId PK "FK -> users.id"
+        string city PK
+        string date PK
+        string placeId PK
+        string placeName
+        string address
+        string imageUrl
+        float latitude
+        float longitude
+        int visitedAt
+    }
+
+    users ||--o{ tokens : "tiene"
+    users ||--o{ friendships : "es amigo de"
+    users ||--o{ chats : "participa en"
+    users ||--o{ messages : "envía"
+    users ||--o{ groupChats : "participa en"
+    users ||--o{ groupMessages : "envía"
+    users ||--o{ dropNotes : "crea"
+    users ||--o{ places_reviews : "escribe"
+    users ||--o{ itineraries : "tiene itinerario"
+    users ||--o{ itineraryHistory : "historial de visitas"
+
+```
